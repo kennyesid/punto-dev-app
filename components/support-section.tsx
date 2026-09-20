@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { BookOpen, CircleHelp as HelpCircle, FileText, ChevronDown, ExternalLink } from 'lucide-react';
 import { useLanguage } from '@/context/language-context';
+import Button from '@/components/button';
 
 const EXTERNAL = 'https://www.google.com';
 
@@ -62,10 +63,10 @@ export default function SupportSection() {
           <div className="space-y-3">
             {t.support.faqs.map((faq, i) => (
               <div key={i} className="card-glass rounded-xl overflow-hidden">
-                <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full flex items-center justify-between p-4 text-left">
+                <Button variant="ghost" onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full justify-between p-4 text-left">
                   <span className="text-white font-medium">{faq.q}</span>
                   <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform ${openFaq === i ? 'rotate-180' : ''}`} />
-                </button>
+                </Button>
                 {openFaq === i && <div className="px-4 pb-4 text-gray-400 text-sm">{faq.a}</div>}
               </div>
             ))}

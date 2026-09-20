@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, ArrowRight, Sparkles } from 'lucide-react';
 import { useLanguage } from '@/context/language-context';
+import Button from '@/components/button';
 
 const EXTERNAL = 'https://www.google.com';
 
@@ -69,9 +70,9 @@ export default function PricingSection() {
                     </li>
                   ))}
                 </ul>
-                <a href={EXTERNAL} target="_blank" rel="noreferrer" className={`w-full flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-white transition-all ${plan.popular ? 'btn-primary' : 'btn-outline'}`}>
+                <Button href={EXTERNAL} target="_blank" rel="noreferrer" variant={plan.popular ? 'primary' : 'outline'} className="w-full py-3">
                   {t.pricing.getStarted} <ArrowRight className="w-4 h-4" />
-                </a>
+                </Button>
               </div>
             );
           })}

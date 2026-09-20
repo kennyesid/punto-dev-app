@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { ChevronDown, Menu, X, Code as Code2, Globe, Monitor, Smartphone, BookOpen, CircleHelp as HelpCircle, MessageSquare } from 'lucide-react';
 import { useLanguage } from '@/context/language-context';
+import Button from '@/components/button';
 
 const EXTERNAL = 'https://www.google.com';
 
@@ -47,21 +48,21 @@ export default function Navbar() {
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? 'bg-[rgba(6,13,26,0.97)] backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.5)]' : 'bg-transparent'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
-          <button onClick={() => scrollTo('hero')} className="flex items-center gap-2 group">
+          <Button variant="ghost" onClick={() => scrollTo('hero')} className="flex items-center gap-2 p-0 group">
             <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#0066cc] to-[#00a3e0] flex items-center justify-center group-hover:shadow-[0_0_20px_rgba(0,163,224,0.5)] transition-all duration-300">
               <Code2 className="w-5 h-5 text-white" />
             </div>
             <span className="text-xl font-bold text-white">P<span className="gradient-text">.dev</span></span>
-          </button>
+          </Button>
 
           {/* Desktop */}
           <div className="hidden lg:flex items-center gap-1">
-            <button onClick={() => scrollTo('hero')} className="nav-link px-4 py-2 text-sm font-medium text-gray-300 hover:text-white transition-colors">{t.navbar.home}</button>
+            <Button variant="nav" size="sm" onClick={() => scrollTo('hero')} className="nav-link px-4 py-2">{t.navbar.home}</Button>
 
             <div className="relative" onMouseEnter={() => setDropdown('products')} onMouseLeave={() => setDropdown(null)}>
-              <button className="nav-link px-4 py-2 text-sm font-medium text-gray-300 hover:text-white transition-colors flex items-center gap-1">
+              <Button variant="nav" size="sm" className="nav-link px-4 py-2 gap-1">
                 {t.navbar.products} <ChevronDown className={`w-3.5 h-3.5 transition-transform ${dropdown === 'products' ? 'rotate-180' : ''}`} />
-              </button>
+              </Button>
               {dropdown === 'products' && (
                 <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-72 dropdown-panel rounded-xl p-3 animate-fade-in-up">
                   {productMenu.map(({ icon: Icon }, idx) => {
@@ -79,12 +80,12 @@ export default function Navbar() {
               )}
             </div>
 
-            <button onClick={() => scrollTo('pricing')} className="nav-link px-4 py-2 text-sm font-medium text-gray-300 hover:text-white transition-colors">{t.navbar.pricing}</button>
+            <Button variant="nav" size="sm" onClick={() => scrollTo('pricing')} className="nav-link px-4 py-2">{t.navbar.pricing}</Button>
 
             <div className="relative" onMouseEnter={() => setDropdown('resources')} onMouseLeave={() => setDropdown(null)}>
-              <button className="nav-link px-4 py-2 text-sm font-medium text-gray-300 hover:text-white transition-colors flex items-center gap-1">
+              <Button variant="nav" size="sm" className="nav-link px-4 py-2 gap-1">
                 {t.navbar.resources} <ChevronDown className={`w-3.5 h-3.5 transition-transform ${dropdown === 'resources' ? 'rotate-180' : ''}`} />
-              </button>
+              </Button>
               {dropdown === 'resources' && (
                 <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-64 dropdown-panel rounded-xl p-3 animate-fade-in-up">
                   {resourceMenu.map(({ icon: Icon }, idx) => {
@@ -102,43 +103,46 @@ export default function Navbar() {
               )}
             </div>
 
-            <button onClick={() => scrollTo('contact')} className="nav-link px-4 py-2 text-sm font-medium text-gray-300 hover:text-white transition-colors">{t.navbar.contact}</button>
+            <Button variant="nav" size="sm" onClick={() => scrollTo('contact')} className="nav-link px-4 py-2">{t.navbar.contact}</Button>
           </div>
 
           <div className="hidden lg:flex items-center gap-4">
-            <button
+            <Button
               onClick={() => setLanguage(language === 'en' ? 'es' : 'en')}
-              className="text-gray-300 hover:text-white px-3 py-1.5 rounded-lg border border-white/10 hover:border-white/20 bg-white/5 text-xs font-semibold uppercase tracking-wider transition-all flex items-center gap-1.5"
+              variant="ghost"
+              size="sm"
+              className="text-gray-300 hover:text-white px-3 py-1.5 rounded-lg border border-white/10 hover:border-white/20 bg-white/5 text-xs font-semibold uppercase tracking-wider gap-1.5"
               aria-label="Toggle language"
             >
               <Globe className="w-3.5 h-3.5 text-[#00a3e0]" />
               {language === 'en' ? 'ES' : 'EN'}
-            </button>
-            <a href={EXTERNAL} target="_blank" rel="noreferrer" className="btn-primary text-white text-sm font-semibold px-5 py-2.5 rounded-lg">
+            </Button>
+            <Button href={EXTERNAL} target="_blank" rel="noreferrer" variant="primary" size="sm" className="px-5 py-2.5 rounded-lg">
               {t.navbar.startFreeTrial}
-            </a>
+            </Button>
           </div>
 
-          <button className="lg:hidden text-gray-300 hover:text-white p-2" onClick={() => setMobileOpen(!mobileOpen)}>
+          <Button variant="icon" size="icon" className="lg:hidden text-gray-300 hover:text-white" onClick={() => setMobileOpen(!mobileOpen)}>
             {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          </Button>
         </div>
       </div>
 
       {mobileOpen && (
         <div className="lg:hidden bg-[rgba(6,13,26,0.99)] backdrop-blur-xl border-t border-white/10 py-4 px-4 space-y-1">
           {mobileMenuItems.map((item) => (
-            <button key={item.id} onClick={() => scrollTo(item.id)} className="w-full text-left px-4 py-3 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors text-sm font-medium">{item.label}</button>
+            <Button key={item.id} variant="ghost" onClick={() => scrollTo(item.id)} className="w-full justify-start px-4 py-3 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg">{item.label}</Button>
           ))}
           <div className="pt-3 flex flex-col gap-3">
-            <button
+            <Button
               onClick={() => setLanguage(language === 'en' ? 'es' : 'en')}
-              className="w-full text-center text-gray-300 hover:text-white px-4 py-3 rounded-lg border border-white/10 hover:border-white/20 bg-white/5 text-sm font-medium transition-all flex items-center justify-center gap-2"
+              variant="ghost"
+              className="w-full text-gray-300 hover:text-white px-4 py-3 rounded-lg border border-white/10 hover:border-white/20 bg-white/5 gap-2"
             >
               <Globe className="w-4 h-4 text-[#00a3e0]" />
               {language === 'en' ? 'Español' : 'English'}
-            </button>
-            <a href={EXTERNAL} target="_blank" rel="noreferrer" className="btn-primary block text-center text-white text-sm font-semibold px-5 py-3 rounded-lg">{t.navbar.startFreeTrial}</a>
+            </Button>
+            <Button href={EXTERNAL} target="_blank" rel="noreferrer" variant="primary" className="w-full px-5 py-3 rounded-lg">{t.navbar.startFreeTrial}</Button>
           </div>
         </div>
       )}

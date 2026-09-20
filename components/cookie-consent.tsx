@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Cookie, X } from 'lucide-react';
 import { useLanguage } from '@/context/language-context';
+import Button from '@/components/button';
 
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
@@ -40,14 +41,14 @@ export default function CookieConsent() {
             <h3 className="text-white font-bold mb-1">{t.cookieConsent.title}</h3>
             <p className="text-gray-400 text-sm leading-relaxed">{t.cookieConsent.desc}</p>
           </div>
-          <button onClick={reject} className="text-gray-500 hover:text-white transition-colors p-1">
+          <Button variant="icon" size="icon" aria-label="Close cookie preferences" onClick={reject} className="w-7 h-7 text-gray-500 hover:text-white">
             <X className="w-5 h-5" />
-          </button>
+          </Button>
         </div>
         <div className="flex flex-wrap gap-3 mt-4 ml-0 md:ml-16">
-          <button onClick={reject} className="px-4 py-2 rounded-lg border border-white/20 text-gray-300 text-sm font-medium hover:bg-white/5 transition-colors">{t.cookieConsent.reject}</button>
-          <button className="px-4 py-2 rounded-lg bg-white/10 text-gray-300 text-sm font-medium hover:bg-white/20 transition-colors">{t.cookieConsent.customize}</button>
-          <button onClick={accept} className="btn-primary px-6 py-2 rounded-lg text-white text-sm font-semibold">{t.cookieConsent.accept}</button>
+          <Button variant="outline" size="sm" onClick={reject} className="border-white/20 text-gray-300 hover:bg-white/5">{t.cookieConsent.reject}</Button>
+          <Button variant="ghost" size="sm" className="bg-white/10 text-gray-300 hover:bg-white/20">{t.cookieConsent.customize}</Button>
+          <Button variant="primary" size="sm" onClick={accept} className="px-6">{t.cookieConsent.accept}</Button>
         </div>
       </div>
     </div>

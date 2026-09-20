@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { ArrowRight, Play, ChevronDown } from 'lucide-react';
 import { useLanguage } from '@/context/language-context';
+import Button from '@/components/button';
 
 const EXTERNAL = 'https://www.google.com';
 
@@ -62,7 +63,7 @@ export default function HeroSection() {
 
               <div className="flex gap-2">
                 {phrases.map((_, i) => (
-                  <button key={i} onClick={() => { setCurrent(i); setAnimating(true); }} className={`h-1.5 rounded-full transition-all ${i === current ? 'w-8 bg-[#00a3e0]' : 'w-1.5 bg-white/20 hover:bg-white/40'}`} />
+                  <Button key={i} variant="ghost" size="icon" aria-label={`Show phrase ${i + 1}`} onClick={() => { setCurrent(i); setAnimating(true); }} className={`h-1.5 p-0 rounded-full transition-all ${i === current ? 'w-8 bg-[#00a3e0]' : 'w-1.5 bg-white/20 hover:bg-white/40'}`} />
                 ))}
               </div>
 
@@ -71,12 +72,12 @@ export default function HeroSection() {
               </p>
 
               <div className="flex flex-wrap gap-4">
-                <a href={EXTERNAL} target="_blank" rel="noreferrer" className="btn-primary flex items-center gap-2 text-white font-semibold px-7 py-3.5 rounded-xl text-base">
+                <Button href={EXTERNAL} target="_blank" rel="noreferrer" variant="primary" size="lg">
                   {t.navbar.startFreeTrial} <ArrowRight className="w-4 h-4" />
-                </a>
-                <a href={EXTERNAL} target="_blank" rel="noreferrer" className="btn-outline flex items-center gap-2 text-white font-semibold px-7 py-3.5 rounded-xl text-base">
+                </Button>
+                <Button href={EXTERNAL} target="_blank" rel="noreferrer" variant="outline" size="lg">
                   <Play className="w-4 h-4 fill-current" /> {t.hero.watchDemo}
-                </a>
+                </Button>
               </div>
 
               <div className="flex items-center gap-6">
@@ -119,10 +120,10 @@ export default function HeroSection() {
       </div>
 
       <div className="relative pb-8 flex justify-center">
-        <button onClick={() => document.getElementById('compatibility')?.scrollIntoView({ behavior: 'smooth' })} className="flex flex-col items-center gap-2 text-gray-500 hover:text-[#00a3e0] transition-colors">
+        <Button variant="ghost" onClick={() => document.getElementById('compatibility')?.scrollIntoView({ behavior: 'smooth' })} className="flex flex-col items-center gap-2 p-0 text-gray-500 hover:text-[#00a3e0] transition-colors">
           <span className="text-xs uppercase tracking-widest">Explore</span>
           <ChevronDown className="w-5 h-5 animate-bounce" />
-        </button>
+        </Button>
       </div>
     </section>
   );

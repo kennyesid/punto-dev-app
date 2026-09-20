@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Mail, MapPin, Phone, Send } from 'lucide-react';
 import { useLanguage } from '@/context/language-context';
+import Button from '@/components/button';
 
 const EXTERNAL = 'https://www.google.com';
 
@@ -79,9 +80,9 @@ export default function ContactSection() {
                 <label className="block text-gray-400 text-sm mb-2">{t.contact.form.message}</label>
                 <textarea rows={4} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:border-[#00a3e0] focus:outline-none transition-colors resize-none" placeholder={t.contact.form.messagePlaceholder} />
               </div>
-              <button type="submit" className="w-full btn-primary flex items-center justify-center gap-2 text-white font-semibold py-3.5 rounded-xl">
+              <Button type="submit" variant="primary" className="w-full py-3.5">
                 {t.contact.form.send} <Send className="w-4 h-4" />
-              </button>
+              </Button>
             </form>
           </div>
         </div>
