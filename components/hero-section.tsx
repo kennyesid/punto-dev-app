@@ -13,6 +13,7 @@ import {
   MessageCircle,
   Mail,
   Layers,
+  Palette,
 } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import Button from "@/components/button";
@@ -34,7 +35,12 @@ const ICONS: Record<string, LucideIcon> = {
   whatsapp: MessageCircle,
   email: Mail,
   more: Layers,
+  products: Palette,
 };
+
+/** Imagen del panel fijo "Productos Digitales". */
+const PRODUCT_IMAGE =
+  "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=modern%20corporate%20website%20design%20mockup%20on%20laptop%20screen%2C%20dark%20theme%20with%20blue%20accents%2C%20clean%20dashboard%20interface%2C%20professional%20digital%20product%2C%20high%20detail&image_size=landscape_4_3";
 
 type Service = {
   key: string;
@@ -63,11 +69,11 @@ type PanelLayer = "behind" | "level" | "front";
 
 type PanelSlot = {
   id: string;
-  kind: "service" | "chat";
-  /** Índice dentro del array rotatorio de servicios. */
+  kind: "service" | "chat" | "product";
+  /** Índice dentro del array rotatorio de servicios (kind "service"). */
   panelIndex?: number;
-  /** Usa la variante grande del panel. */
-  large?: boolean;
+  /** Servicio fijo por key, en lugar de rotar (kind "product"). */
+  serviceKey?: string;
   /** Retardo de la animación de entrada (ms). */
   delay?: number;
   /** Punto de inicio del panel (esquina superior-izquierda) en % del lienzo. */
@@ -109,12 +115,10 @@ const PANEL_LAYOUT: PanelSlot[] = [
   },
   {
     id: "right-top",
-    kind: "service",
-    panelIndex: 1,
-    large: true,
-    delay: 120,
-    start: { x: 52, y: -10 },
-    end: { x: 100, y: 58 },
+    kind: "product",
+    serviceKey: "products",
+    start: { x: 64, y: 0 },
+    end: { x: 125, y: 58 },
     layer: "behind",
   },
   {
@@ -132,78 +136,99 @@ function ServicePanel({
   service,
   delay,
   onOpen,
-  size = "default",
 }: {
   service: Service;
   delay: number;
   onOpen: (s: Service) => void;
-  size?: "default" | "large";
 }) {
   const Icon = ICONS[service.key] ?? Layers;
-  const large = size === "large";
   return (
     <button
       type="button"
       onClick={() => onOpen(service)}
       style={{ animationDelay: `${delay}ms` }}
-      className={cn(
-        "panel-jump card-glass w-full text-left group",
-        large ? "rounded-2xl px-6 pb-6 pt-24 sm:pt-28" : "rounded-xl p-3.5",
-      )}
+      className="panel-jump card-glass w-full rounded-xl p-3.5 text-left group"
     >
-      <div className={cn("flex items-center", large ? "gap-3.5" : "gap-2.5")}>
-        <span
-          className={cn(
-            "rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[#60a5fa] flex-shrink-0",
-            large ? "w-14 h-14" : "w-8 h-8",
-          )}
-        >
-          <Icon className={large ? "w-7 h-7" : "w-4 h-4"} />
+      <div className="flex items-center gap-2.5">
+        <span className="rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[#60a5fa] flex-shrink-0 w-8 h-8">
+          <Icon className="w-4 h-4" />
         </span>
-        <span
-          className={cn(
-            "font-semibold text-white leading-tight",
-            large ? "text-xl" : "text-[13px]",
-          )}
-        >
+        <span className="font-semibold text-white leading-tight text-[13px]">
           {service.title}
         </span>
       </div>
-      <p
-        className={cn(
-          "text-gray-400 leading-relaxed",
-          large ? "mt-4 text-base" : "mt-2 text-[11px]",
-        )}
-      >
+      <p className="text-gray-400 leading-relaxed mt-2 text-[11px]">
         {service.tagline}
       </p>
-      <ul className={cn(large ? "mt-5 space-y-2" : "mt-2.5 space-y-1")}>
+      <ul className="mt-2.5 space-y-1">
         {service.bullets.map((b) => (
           <li
             key={b}
-            className={cn(
-              "flex items-start text-gray-400",
-              large ? "gap-2 text-sm" : "gap-1.5 text-[10.5px]",
-            )}
+            className="flex items-start text-gray-400 gap-1.5 text-[10.5px]"
           >
-            <Check
-              className={cn(
-                "text-[#60a5fa] flex-shrink-0 mt-0.5",
-                large ? "w-4 h-4" : "w-3 h-3",
-              )}
-            />
+            <Check className="text-[#60a5fa] flex-shrink-0 mt-0.5 w-3 h-3" />
             {b}
           </li>
         ))}
       </ul>
-      <span
-        className={cn(
-          "inline-flex items-center font-semibold text-[#60a5fa] group-hover:gap-2.5 transition-all",
-          large ? "mt-6 gap-1.5 text-base" : "mt-3 gap-1 text-[10.5px]",
-        )}
-      >
-        {service.cta} <ArrowRight className={large ? "w-4 h-4" : "w-3 h-3"} />
+      <span className="inline-flex items-center font-semibold text-[#60a5fa] group-hover:gap-2.5 transition-all mt-3 gap-1 text-[10.5px]">
+        {service.cta} <ArrowRight className="w-3 h-3" />
       </span>
+    </button>
+  );
+}
+
+/**
+ * Panel fijo con imagen (no rota). Mantiene la misma información y el mismo
+ * "saltito" (animate-float-soft) que la tarjeta de chat del panel left-bottom.
+ */
+function ProductPanel({
+  service,
+  onOpen,
+}: {
+  service: Service;
+  onOpen: (s: Service) => void;
+}) {
+  const Icon = ICONS[service.key] ?? Layers;
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(service)}
+      className="card-glass animate-float-soft w-full rounded-2xl overflow-hidden text-left group flex flex-col"
+    >
+      <div className="relative h-36 sm:h-40 w-full shrink-0 overflow-hidden">
+        <img
+          src={PRODUCT_IMAGE}
+          alt={service.title}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0f141d] via-[#0f141d]/30 to-transparent" />
+        <span className="absolute left-5 bottom-4 w-12 h-12 rounded-xl bg-[#0b0f16]/70 border border-white/10 backdrop-blur flex items-center justify-center text-[#60a5fa]">
+          <Icon className="w-6 h-6" />
+        </span>
+      </div>
+      <div className="p-5 flex-1">
+        <h3 className="text-xl font-semibold text-white leading-tight">
+          {service.title}
+        </h3>
+        <p className="mt-3 text-sm text-gray-400 leading-relaxed">
+          {service.tagline}
+        </p>
+        <ul className="mt-4 space-y-1.5">
+          {service.bullets.map((b) => (
+            <li
+              key={b}
+              className="flex items-start gap-2 text-[13px] text-gray-400"
+            >
+              <Check className="w-4 h-4 text-[#60a5fa] flex-shrink-0 mt-0.5" />
+              {b}
+            </li>
+          ))}
+        </ul>
+        <span className="inline-flex items-center gap-1.5 mt-5 text-sm font-semibold text-[#60a5fa] group-hover:gap-2.5 transition-all">
+          {service.cta} <ArrowRight className="w-4 h-4" />
+        </span>
+      </div>
     </button>
   );
 }
@@ -285,6 +310,20 @@ export default function HeroSection() {
 
   const renderSlot = (slot: PanelSlot) => {
     if (slot.kind === "chat") return <ChatCard chat={chat} />;
+
+    const fixed = slot.serviceKey
+      ? services.find((s) => s.key === slot.serviceKey)
+      : undefined;
+    if (slot.kind === "product" && fixed) {
+      return (
+        <ProductPanel
+          key={`${slot.id}-fixed`}
+          service={fixed}
+          onOpen={setActive}
+        />
+      );
+    }
+
     const service = panels[slot.panelIndex ?? 0];
     return (
       <ServicePanel
@@ -292,7 +331,6 @@ export default function HeroSection() {
         service={service}
         delay={slot.delay ?? 0}
         onOpen={setActive}
-        size={slot.large ? "large" : "default"}
       />
     );
   };
@@ -425,7 +463,7 @@ export default function HeroSection() {
                   {PANEL_LAYOUT.map((slot) => (
                     <div
                       key={slot.id}
-                      className={cn(slot.large && "sm:col-span-2")}
+                      className={cn(slot.kind === "product" && "sm:col-span-2")}
                     >
                       {renderSlot(slot)}
                     </div>
@@ -434,7 +472,7 @@ export default function HeroSection() {
               </div>
 
               {/* Escritorio: lienzo parametrizable (posición y capa por panel) */}
-              <div className="hidden lg:block relative mx-auto w-full max-w-[680px] aspect-square">
+              <div className="hidden lg:block relative mx-auto w-full max-w-[780px] aspect-square">
                 {/* Foto — capa "level" */}
                 <div className="absolute left-1/2 top-1/2 z-20 w-[42%] -translate-x-1/2 -translate-y-1/2">
                   {portrait}

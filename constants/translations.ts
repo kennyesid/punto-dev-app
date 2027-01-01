@@ -110,6 +110,18 @@ export const translations = {
             points: ['Legacy system integration', 'Scheduled jobs & workflows', 'Monitoring and analytics'],
           },
         },
+        {
+          key: 'products',
+          title: 'Digital Products',
+          tagline: 'We design and build digital products tailored to the way your business works.',
+          bullets: ['Corporate and institutional websites', 'Landing pages, catalogs and online stores', 'CMS-managed and multilingual sites'],
+          cta: 'View details',
+          detail: {
+            title: 'Digital Products',
+            description: 'We create custom websites that represent your brand identity, communicate your business value and offer an intuitive experience to your visitors. Every project is designed from scratch, considering your visual preferences, business goals and functional needs.',
+            points: ['Custom design according to your brand identity', 'Responsive on phones, tablets and computers', 'Technical SEO optimization', 'Forms and contact channels (WhatsApp, email, external systems)', 'Admin panel when needed', 'Performance and security optimization'],
+          },
+        },
       ],
       chat: {
         badge: 'WhatsApp Integration',
@@ -426,6 +438,18 @@ export const translations = {
             title: 'Automatización y Más',
             description: 'Lo que tu operación necesite — conectamos tus sistemas y automatizamos el resto.',
             points: ['Integración de sistemas legados', 'Tareas y flujos programados', 'Monitoreo y analítica'],
+          },
+        },
+        {
+          key: 'products',
+          title: 'Productos Digitales',
+          tagline: 'Diseñamos y construimos productos digitales adaptados a la forma en que funciona tu negocio.',
+          bullets: ['Páginas web corporativas e institucionales', 'Landing pages, catálogos y tiendas virtuales', 'Sitios administrables (CMS) y multidioma'],
+          cta: 'Ver detalles',
+          detail: {
+            title: 'Productos Digitales',
+            description: 'Creamos páginas web personalizadas que representan la identidad de tu marca, comunican el valor de tu negocio y ofrecen una experiencia intuitiva a tus visitantes. Cada proyecto se diseña desde cero, considerando tus preferencias visuales, objetivos comerciales y necesidades funcionales.',
+            points: ['Diseño personalizado según la identidad de tu marca', 'Adaptabilidad a celulares, tablets y computadoras', 'Optimización SEO técnico', 'Formularios y canales de contacto (WhatsApp, correo, sistemas externos)', 'Panel de administración cuando corresponda', 'Optimización de rendimiento y seguridad'],
           },
         },
       ],
