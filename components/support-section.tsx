@@ -8,9 +8,9 @@ import Button from '@/components/button';
 const EXTERNAL = 'https://www.google.com';
 
 const resourceCards = [
-  { icon: BookOpen, colorClass: 'text-[#00a3e0]', bgClass: 'bg-[rgba(0,102,204,0.15)]', hoverBgClass: 'group-hover:bg-[rgba(0,102,204,0.3)]' },
-  { icon: HelpCircle, colorClass: 'text-[#00c8a0]', bgClass: 'bg-[rgba(0,200,160,0.1)]', hoverBgClass: 'group-hover:bg-[rgba(0,200,160,0.25)]' },
-  { icon: FileText, colorClass: 'text-[#4da6ff]', bgClass: 'bg-[rgba(0,163,224,0.15)]', hoverBgClass: 'group-hover:bg-[rgba(0,163,224,0.3)]' },
+  { icon: BookOpen, colorClass: 'text-[#60a5fa]', bgClass: 'bg-white/5', hoverBgClass: 'group-hover:bg-white/10' },
+  { icon: HelpCircle, colorClass: 'text-[#3b82f6]', bgClass: 'bg-white/5', hoverBgClass: 'group-hover:bg-white/10' },
+  { icon: FileText, colorClass: 'text-[#93c5fd]', bgClass: 'bg-white/5', hoverBgClass: 'group-hover:bg-white/10' },
 ];
 
 const changelog = [
@@ -35,7 +35,7 @@ export default function SupportSection() {
     <section id="support" ref={ref} className="relative py-24 bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className={`text-center mb-16 transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-          <p className="text-[#00a3e0] text-xs font-semibold uppercase tracking-[0.2em] mb-4">{t.support.badge}</p>
+          <p className="text-[#60a5fa] text-xs font-semibold uppercase tracking-[0.2em] mb-4">{t.support.badge}</p>
           <h2 className="text-4xl sm:text-5xl font-black text-white mb-5">{t.support.title} <span className="gradient-text">{t.support.titleAccent}</span></h2>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">{t.support.description}</p>
         </div>
@@ -45,7 +45,7 @@ export default function SupportSection() {
           {resourceCards.map(({ icon: Icon, colorClass, bgClass, hoverBgClass }, i) => {
             const trans = t.support.cards[i];
             return (
-              <a key={trans.title} href={EXTERNAL} target="_blank" rel="noreferrer" className="feature-card rounded-2xl p-6 group">
+              <a key={trans.title} href={EXTERNAL} target="_blank" rel="noreferrer" className="feature-card rounded-xl p-6 group">
                 <div className={`w-12 h-12 rounded-xl ${bgClass} flex items-center justify-center mb-4 ${hoverBgClass} transition-colors`}>
                   <Icon className={`w-6 h-6 ${colorClass}`} />
                 </div>
@@ -82,13 +82,13 @@ export default function SupportSection() {
               return (
                 <div key={i} className="card-glass rounded-xl p-5">
                   <div className="flex items-center gap-3 mb-3">
-                    <span className="text-[#00a3e0] font-bold text-lg">{log.version}</span>
+                    <span className="text-[#60a5fa] font-bold text-lg">{log.version}</span>
                     <span className="text-gray-500 text-xs">{log.date}</span>
                   </div>
                   <ul className="space-y-2">
                     {trans.changes.map((c, j) => (
                       <li key={j} className="text-gray-400 text-sm flex items-start gap-2">
-                        <div className="w-1.5 h-1.5 rounded-full bg-[#00c8a0] mt-1.5 flex-shrink-0" />
+                        <div className="w-1.5 h-1.5 rounded-full bg-[#3b82f6] mt-1.5 flex-shrink-0" />
                         {c}
                       </li>
                     ))}

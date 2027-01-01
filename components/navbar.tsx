@@ -45,11 +45,11 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? 'bg-[rgba(6,13,26,0.97)] backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.5)]' : 'bg-transparent'}`}>
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? 'bg-[rgba(10,13,20,0.94)] backdrop-blur-xl border-b border-white/5 shadow-[0_1px_0_rgba(255,255,255,0.04)]' : 'bg-transparent'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
           <Button variant="ghost" onClick={() => scrollTo('hero')} className="flex items-center gap-2 p-0 group">
-            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#0066cc] to-[#00a3e0] flex items-center justify-center group-hover:shadow-[0_0_20px_rgba(0,163,224,0.5)] transition-all duration-300">
+            <div className="w-9 h-9 rounded-lg bg-[#2563eb] flex items-center justify-center transition-colors duration-300">
               <Code2 className="w-5 h-5 text-white" />
             </div>
             <span className="text-xl font-bold text-white">P<span className="gradient-text">.dev</span></span>
@@ -69,8 +69,8 @@ export default function Navbar() {
                     const trans = t.navbar.productMenu[idx];
                     return (
                       <a key={trans.label} href={EXTERNAL} target="_blank" rel="noreferrer" className="flex items-start gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 transition-colors group">
-                        <div className="w-8 h-8 rounded-lg bg-[rgba(0,102,204,0.15)] flex items-center justify-center group-hover:bg-[rgba(0,102,204,0.3)] transition-colors flex-shrink-0 mt-0.5">
-                          <Icon className="w-4 h-4 text-[#00a3e0]" />
+                        <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors flex-shrink-0 mt-0.5">
+                          <Icon className="w-4 h-4 text-[#60a5fa]" />
                         </div>
                         <div><div className="text-sm font-medium text-white">{trans.label}</div><div className="text-xs text-gray-400">{trans.desc}</div></div>
                       </a>
@@ -92,8 +92,8 @@ export default function Navbar() {
                     const trans = t.navbar.resourceMenu[idx];
                     return (
                       <a key={trans.label} href={EXTERNAL} target="_blank" rel="noreferrer" className="flex items-start gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 transition-colors group">
-                        <div className="w-8 h-8 rounded-lg bg-[rgba(0,200,160,0.1)] flex items-center justify-center group-hover:bg-[rgba(0,200,160,0.25)] transition-colors flex-shrink-0 mt-0.5">
-                          <Icon className="w-4 h-4 text-[#00c8a0]" />
+                        <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors flex-shrink-0 mt-0.5">
+                          <Icon className="w-4 h-4 text-[#60a5fa]" />
                         </div>
                         <div><div className="text-sm font-medium text-white">{trans.label}</div><div className="text-xs text-gray-400">{trans.desc}</div></div>
                       </a>
@@ -114,7 +114,7 @@ export default function Navbar() {
               className="text-gray-300 hover:text-white px-3 py-1.5 rounded-lg border border-white/10 hover:border-white/20 bg-white/5 text-xs font-semibold uppercase tracking-wider gap-1.5"
               aria-label="Toggle language"
             >
-              <Globe className="w-3.5 h-3.5 text-[#00a3e0]" />
+              <Globe className="w-3.5 h-3.5 text-[#60a5fa]" />
               {language === 'en' ? 'ES' : 'EN'}
             </Button>
             <Button href={EXTERNAL} target="_blank" rel="noreferrer" variant="primary" size="sm" className="px-5 py-2.5 rounded-lg">
@@ -129,7 +129,7 @@ export default function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden bg-[rgba(6,13,26,0.99)] backdrop-blur-xl border-t border-white/10 py-4 px-4 space-y-1">
+        <div className="lg:hidden bg-[rgba(10,13,20,0.99)] backdrop-blur-xl border-t border-white/10 py-4 px-4 space-y-1">
           {mobileMenuItems.map((item) => (
             <Button key={item.id} variant="ghost" onClick={() => scrollTo(item.id)} className="w-full justify-start px-4 py-3 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg">{item.label}</Button>
           ))}
@@ -139,7 +139,7 @@ export default function Navbar() {
               variant="ghost"
               className="w-full text-gray-300 hover:text-white px-4 py-3 rounded-lg border border-white/10 hover:border-white/20 bg-white/5 gap-2"
             >
-              <Globe className="w-4 h-4 text-[#00a3e0]" />
+              <Globe className="w-4 h-4 text-[#60a5fa]" />
               {language === 'en' ? 'Español' : 'English'}
             </Button>
             <Button href={EXTERNAL} target="_blank" rel="noreferrer" variant="primary" className="w-full px-5 py-3 rounded-lg">{t.navbar.startFreeTrial}</Button>

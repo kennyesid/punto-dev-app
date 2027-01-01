@@ -9,15 +9,15 @@ const EXTERNAL = 'https://www.google.com';
 
 const plans = [
   {
-    color: '#00a3e0',
+    color: '#60a5fa',
     popular: false,
   },
   {
-    color: '#00c8a0',
+    color: '#3b82f6',
     popular: true,
   },
   {
-    color: '#0066cc',
+    color: '#2563eb',
     popular: false,
   },
 ];
@@ -37,7 +37,7 @@ export default function PricingSection() {
     <section id="pricing" ref={ref} className="relative py-24 bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className={`text-center mb-16 transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-          <p className="text-[#00a3e0] text-xs font-semibold uppercase tracking-[0.2em] mb-4">{t.pricing.badge}</p>
+          <p className="text-[#60a5fa] text-xs font-semibold uppercase tracking-[0.2em] mb-4">{t.pricing.badge}</p>
           <h2 className="text-4xl sm:text-5xl font-black text-white mb-5">{t.pricing.title} <span className="gradient-text">{t.pricing.titleAccent}</span></h2>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">{t.pricing.description}</p>
         </div>
@@ -46,9 +46,9 @@ export default function PricingSection() {
           {plans.map((plan, i) => {
             const trans = t.pricing.plans[i];
             return (
-              <div key={trans.name} className={`relative feature-card rounded-2xl p-6 lg:p-8 transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'} ${plan.popular ? 'border-[#00c8a0]' : ''}`} style={{ transitionDelay: `${i * 150}ms` }}>
+              <div key={trans.name} className={`relative feature-card rounded-xl p-6 lg:p-8 transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'} ${plan.popular ? 'border-[#3b82f6]' : ''}`} style={{ transitionDelay: `${i * 150}ms` }}>
                 {plan.popular && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-[#00a3e0] to-[#00c8a0] text-white text-xs font-semibold flex items-center gap-1">
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#2563eb] text-white text-xs font-semibold flex items-center gap-1">
                     <Sparkles className="w-3 h-3" /> {t.pricing.popular}
                   </div>
                 )}

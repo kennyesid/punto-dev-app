@@ -32,9 +32,9 @@ export default function CookieConsent() {
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 p-4 animate-slide-up">
-      <div className="max-w-3xl mx-auto bg-[rgba(8,18,35,0.98)] backdrop-blur-xl border border-[rgba(0,163,224,0.25)] rounded-2xl p-4 md:p-6 shadow-[0_25px_50px_rgba(0,0,0,0.5)]">
+      <div className="max-w-3xl mx-auto bg-[rgba(12,16,24,0.98)] backdrop-blur-xl border border-white/10 rounded-xl p-4 md:p-6 shadow-[0_25px_50px_rgba(0,0,0,0.5)]">
         <div className="flex items-start gap-4">
-          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#0066cc] to-[#00a3e0] flex items-center justify-center flex-shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-[#2563eb] flex items-center justify-center flex-shrink-0">
             <Cookie className="w-6 h-6 text-white" />
           </div>
           <div className="flex-1">

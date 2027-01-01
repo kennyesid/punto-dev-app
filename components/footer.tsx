@@ -15,7 +15,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="col-span-2 md:col-span-3 lg:col-span-2">
             <a href={EXTERNAL} target="_blank" rel="noreferrer" className="flex items-center gap-2 mb-4">
-              <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#0066cc] to-[#00a3e0] flex items-center justify-center">
+              <div className="w-9 h-9 rounded-lg bg-[#2563eb] flex items-center justify-center">
                 <Code2 className="w-5 h-5 text-white" />
               </div>
               <span className="text-xl font-bold text-white">P<span className="gradient-text">.dev</span></span>
@@ -23,7 +23,7 @@ export default function Footer() {
             <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-xs">{t.footer.brandDesc}</p>
             <div className="flex gap-3">
               {[Github, Linkedin, Twitter].map((Icon, i) => (
-                <a key={i} href={EXTERNAL} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-gray-400 hover:bg-[#00a3e0] hover:text-white transition-all">
+                <a key={i} href={EXTERNAL} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-gray-400 hover:bg-[#2563eb] hover:text-white transition-all">
                   <Icon className="w-5 h-5" />
                 </a>
               ))}
@@ -36,7 +36,7 @@ export default function Footer() {
               <ul className="space-y-2">
                 {items.map((link) => (
                   <li key={link}>
-                    <a href={EXTERNAL} target="_blank" rel="noreferrer" className="text-gray-400 text-sm hover:text-[#00a3e0] transition-colors">{link}</a>
+                    <a href={EXTERNAL} target="_blank" rel="noreferrer" className="text-gray-400 text-sm hover:text-[#60a5fa] transition-colors">{link}</a>
                   </li>
                 ))}
               </ul>

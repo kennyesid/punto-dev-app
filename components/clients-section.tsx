@@ -10,35 +10,35 @@ const clients = [
     short: 'YPFB',
     period: 'Oct 2024 – Jun 2025',
     tech: ['Java', 'Grails', 'Laravel', 'PostgreSQL', 'Docker', 'Jenkins'],
-    color: '#00a3e0',
+    color: '#60a5fa',
   },
   {
     name: 'Banco Ganadero',
     short: 'BG',
     period: 'Oct 2021 – Jul 2024',
     tech: ['React', '.NET Core', 'Spring Boot', 'Node.js', 'Docker', 'Azure'],
-    color: '#00c8a0',
+    color: '#3b82f6',
   },
   {
     name: 'Banco Mercantil Santa Cruz',
     short: 'BMSC',
     period: 'Apr 2018 – Oct 2021',
     tech: ['.NET', 'MVC', 'Angular', 'Oracle', 'JMeter', 'ISO8583'],
-    color: '#4da6ff',
+    color: '#93c5fd',
   },
   {
     name: 'Banco Nacional de Bolivia',
     short: 'BNB',
     period: 'Apr 2017 – Oct 2017',
     tech: ['.NET', 'C#', 'Entity Framework', 'SQL Server', 'Power BI', 'R'],
-    color: '#0066cc',
+    color: '#2563eb',
   },
   {
     name: 'Banco de Crédito - BCP',
     short: 'BCP',
     period: 'Mar 2015 – Apr 2017',
     tech: ['C#', '.NET MVC4', 'SQL Server', 'REST', 'SOAP', 'Entity Framework'],
-    color: '#00c8a0',
+    color: '#3b82f6',
   },
 ];
 
@@ -57,7 +57,7 @@ export default function ClientsSection() {
     <section id="clients" ref={ref} className="relative py-24 bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className={`text-center mb-16 transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-          <p className="text-[#00a3e0] text-xs font-semibold uppercase tracking-[0.2em] mb-4">{t.clients.badge}</p>
+          <p className="text-[#60a5fa] text-xs font-semibold uppercase tracking-[0.2em] mb-4">{t.clients.badge}</p>
           <h2 className="text-4xl sm:text-5xl font-black text-white mb-5">{t.clients.title} <span className="gradient-text">{t.clients.titleAccent}</span></h2>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">{t.clients.description}</p>
         </div>
@@ -66,7 +66,7 @@ export default function ClientsSection() {
           {clients.map((client, i) => {
             const trans = t.clients.list[i];
             return (
-              <div key={client.name} className={`client-card rounded-2xl p-6 md:p-8 transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ transitionDelay: `${i * 120}ms` }}>
+              <div key={client.name} className={`client-card rounded-xl p-6 md:p-8 transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ transitionDelay: `${i * 120}ms` }}>
                 <div className="grid lg:grid-cols-3 gap-6 lg:gap-8">
                   {/* Client Info */}
                   <div className="lg:col-span-1">
