@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import Button from "@/components/button";
+import { cn } from "@/lib/utils";
 import {
   Dialog,
   DialogContent,
@@ -44,49 +45,199 @@ type Service = {
   detail: { title: string; description: string; points: string[] };
 };
 
+type ChatContent = {
+  header: string;
+  badge: string;
+  time: string;
+  input: string;
+  messages: { from: string; text: string }[];
+};
+
+/**
+ * Capa respecto a la foto de la persona.
+ * - "behind": detrás de la foto (la foto la tapa)
+ * - "level":  al nivel de la foto (misma capa)
+ * - "front":  delante de la foto (la tapa a ella)
+ */
+type PanelLayer = "behind" | "level" | "front";
+
+type PanelSlot = {
+  id: string;
+  kind: "service" | "chat";
+  /** Índice dentro del array rotatorio de servicios. */
+  panelIndex?: number;
+  /** Usa la variante grande del panel. */
+  large?: boolean;
+  /** Retardo de la animación de entrada (ms). */
+  delay?: number;
+  /** Punto de inicio del panel (esquina superior-izquierda) en % del lienzo. */
+  start: { x: number; y: number };
+  /** Punto de fin del panel (esquina inferior-derecha) en % del lienzo. */
+  end: { x: number; y: number };
+  /** Capa respecto a la foto (atrás / al nivel / delante). */
+  layer: PanelLayer;
+};
+
+/** z-index derivado de la capa. La foto usa LAYER_Z.level. */
+const LAYER_Z: Record<PanelLayer, number> = {
+  behind: 10,
+  level: 20,
+  front: 30,
+};
+
+/**
+ * Layout parametrizable de la composición.
+ * Cada panel define dónde empieza a dibujarse (start) y dónde termina (end),
+ * más la capa respecto a la foto (layer). Todo en % del lienzo (0–100).
+ * Ajusta estos números para recolocar cualquier panel, en cualquier lado.
+ */
+const PANEL_LAYOUT: PanelSlot[] = [
+  {
+    id: "left-top",
+    kind: "service",
+    panelIndex: 0,
+    start: { x: 0, y: 6 },
+    end: { x: 34, y: 36 },
+    layer: "front",
+  },
+  {
+    id: "left-bottom",
+    kind: "chat",
+    start: { x: 0, y: 50 },
+    end: { x: 34, y: 92 },
+    layer: "front",
+  },
+  {
+    id: "right-top",
+    kind: "service",
+    panelIndex: 1,
+    large: true,
+    delay: 120,
+    start: { x: 52, y: -10 },
+    end: { x: 100, y: 58 },
+    layer: "behind",
+  },
+  {
+    id: "right-bottom",
+    kind: "service",
+    panelIndex: 2,
+    delay: 240,
+    start: { x: 64, y: 60 },
+    end: { x: 96, y: 92 },
+    layer: "front",
+  },
+];
+
 function ServicePanel({
   service,
   delay,
   onOpen,
+  size = "default",
 }: {
   service: Service;
   delay: number;
   onOpen: (s: Service) => void;
+  size?: "default" | "large";
 }) {
   const Icon = ICONS[service.key] ?? Layers;
+  const large = size === "large";
   return (
     <button
       type="button"
       onClick={() => onOpen(service)}
       style={{ animationDelay: `${delay}ms` }}
-      className="panel-jump card-glass rounded-xl p-3.5 w-full text-left group"
+      className={cn(
+        "panel-jump card-glass w-full text-left group",
+        large ? "rounded-2xl px-6 pb-6 pt-24 sm:pt-28" : "rounded-xl p-3.5",
+      )}
     >
-      <div className="flex items-center gap-2.5">
-        <span className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[#60a5fa] flex-shrink-0">
-          <Icon className="w-4 h-4" />
+      <div className={cn("flex items-center", large ? "gap-3.5" : "gap-2.5")}>
+        <span
+          className={cn(
+            "rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[#60a5fa] flex-shrink-0",
+            large ? "w-14 h-14" : "w-8 h-8",
+          )}
+        >
+          <Icon className={large ? "w-7 h-7" : "w-4 h-4"} />
         </span>
-        <span className="text-[13px] font-semibold text-white leading-tight">
+        <span
+          className={cn(
+            "font-semibold text-white leading-tight",
+            large ? "text-xl" : "text-[13px]",
+          )}
+        >
           {service.title}
         </span>
       </div>
-      <p className="mt-2 text-[11px] text-gray-400 leading-relaxed">
+      <p
+        className={cn(
+          "text-gray-400 leading-relaxed",
+          large ? "mt-4 text-base" : "mt-2 text-[11px]",
+        )}
+      >
         {service.tagline}
       </p>
-      <ul className="mt-2.5 space-y-1">
+      <ul className={cn(large ? "mt-5 space-y-2" : "mt-2.5 space-y-1")}>
         {service.bullets.map((b) => (
           <li
             key={b}
-            className="flex items-start gap-1.5 text-[10.5px] text-gray-400"
+            className={cn(
+              "flex items-start text-gray-400",
+              large ? "gap-2 text-sm" : "gap-1.5 text-[10.5px]",
+            )}
           >
-            <Check className="w-3 h-3 text-[#60a5fa] flex-shrink-0 mt-0.5" />
+            <Check
+              className={cn(
+                "text-[#60a5fa] flex-shrink-0 mt-0.5",
+                large ? "w-4 h-4" : "w-3 h-3",
+              )}
+            />
             {b}
           </li>
         ))}
       </ul>
-      <span className="mt-3 inline-flex items-center gap-1 text-[10.5px] font-semibold text-[#60a5fa] group-hover:gap-2 transition-all">
-        {service.cta} <ArrowRight className="w-3 h-3" />
+      <span
+        className={cn(
+          "inline-flex items-center font-semibold text-[#60a5fa] group-hover:gap-2.5 transition-all",
+          large ? "mt-6 gap-1.5 text-base" : "mt-3 gap-1 text-[10.5px]",
+        )}
+      >
+        {service.cta} <ArrowRight className={large ? "w-4 h-4" : "w-3 h-3"} />
       </span>
     </button>
+  );
+}
+
+function ChatCard({ chat }: { chat: ChatContent }) {
+  return (
+    <div className="card-glass rounded-xl p-3.5 animate-float-soft w-full">
+      <div className="flex items-center gap-2 mb-2.5">
+        <span className="w-7 h-7 rounded-lg bg-[#2563eb] flex items-center justify-center flex-shrink-0">
+          <MessageCircle className="w-3.5 h-3.5 text-white" />
+        </span>
+        <div className="min-w-0">
+          <div className="text-xs font-semibold text-white truncate">
+            {chat.header}
+          </div>
+          <div className="text-[10px] text-[#60a5fa]">{chat.badge}</div>
+        </div>
+        <span className="ml-auto text-[10px] text-gray-500">{chat.time}</span>
+      </div>
+      <div className="space-y-2">
+        {chat.messages.map((m, i) => (
+          <div
+            key={i}
+            className={`rounded-lg px-3 py-2 text-[11px] leading-snug ${m.from === "agent" ? "bg-[#2563eb] text-white ml-5" : "bg-white/5 text-gray-300 mr-5"}`}
+          >
+            {m.text}
+          </div>
+        ))}
+      </div>
+      <div className="mt-2.5 flex items-center gap-2 rounded-lg border border-white/10 px-3 py-1.5">
+        <span className="text-[11px] text-gray-500">{chat.input}</span>
+        <ArrowRight className="w-3 h-3 text-[#60a5fa] ml-auto" />
+      </div>
+    </div>
   );
 }
 
@@ -131,6 +282,33 @@ export default function HeroSection() {
 
   const panels = [0, 1, 2].map((i) => services[(offset + i) % services.length]);
   const ActiveIcon = active ? (ICONS[active.key] ?? Layers) : Layers;
+
+  const renderSlot = (slot: PanelSlot) => {
+    if (slot.kind === "chat") return <ChatCard chat={chat} />;
+    const service = panels[slot.panelIndex ?? 0];
+    return (
+      <ServicePanel
+        key={`${slot.id}-${offset}`}
+        service={service}
+        delay={slot.delay ?? 0}
+        onOpen={setActive}
+        size={slot.large ? "large" : "default"}
+      />
+    );
+  };
+
+  const portrait = (
+    <div className="relative">
+      <div className="absolute -inset-6 -z-10 rounded-full bg-[radial-gradient(circle_at_50%_35%,rgba(59,130,246,0.28),transparent_70%)] blur-2xl" />
+      <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/10">
+        <img
+          src="/company/hero-woman_1.jpg"
+          alt="P.dev software engineer"
+          className="absolute inset-0 h-full w-full object-cover object-top"
+        />
+      </div>
+    </div>
+  );
 
   return (
     <section
@@ -240,79 +418,44 @@ export default function HeroSection() {
 
             {/* RIGHT: composition (person + floating panels) */}
             <div className="lg:col-span-3">
-              <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-6 sm:gap-3 items-center">
-                <div className="relative z-20 order-2 sm:order-1 space-y-4 sm:translate-x-4">
-                  <ServicePanel
-                    key={`l-${offset}`}
-                    service={panels[0]}
-                    delay={0}
-                    onOpen={setActive}
-                  />
+              {/* Móvil / tablet: apilado simple */}
+              <div className="lg:hidden flex flex-col items-center gap-5">
+                <div className="relative w-64 sm:w-72">{portrait}</div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
+                  {PANEL_LAYOUT.map((slot) => (
+                    <div
+                      key={slot.id}
+                      className={cn(slot.large && "sm:col-span-2")}
+                    >
+                      {renderSlot(slot)}
+                    </div>
+                  ))}
+                </div>
+              </div>
 
-                  <div className="card-glass rounded-xl p-3.5 animate-float-soft">
-                    <div className="flex items-center gap-2 mb-2.5">
-                      <span className="w-7 h-7 rounded-lg bg-[#2563eb] flex items-center justify-center flex-shrink-0">
-                        <MessageCircle className="w-3.5 h-3.5 text-white" />
-                      </span>
-                      <div className="min-w-0">
-                        <div className="text-xs font-semibold text-white truncate">
-                          {chat.header}
-                        </div>
-                        <div className="text-[10px] text-[#60a5fa]">
-                          {chat.badge}
-                        </div>
-                      </div>
-                      <span className="ml-auto text-[10px] text-gray-500">
-                        {chat.time}
-                      </span>
-                    </div>
-                    <div className="space-y-2">
-                      {chat.messages.map((m, i) => (
-                        <div
-                          key={i}
-                          className={`rounded-lg px-3 py-2 text-[11px] leading-snug ${m.from === "agent" ? "bg-[#2563eb] text-white ml-5" : "bg-white/5 text-gray-300 mr-5"}`}
-                        >
-                          {m.text}
-                        </div>
-                      ))}
-                    </div>
-                    <div className="mt-2.5 flex items-center gap-2 rounded-lg border border-white/10 px-3 py-1.5">
-                      <span className="text-[11px] text-gray-500">
-                        {chat.input}
-                      </span>
-                      <ArrowRight className="w-3 h-3 text-[#60a5fa] ml-auto" />
-                    </div>
+              {/* Escritorio: lienzo parametrizable (posición y capa por panel) */}
+              <div className="hidden lg:block relative mx-auto w-full max-w-[680px] aspect-square">
+                {/* Foto — capa "level" */}
+                <div className="absolute left-1/2 top-1/2 z-20 w-[42%] -translate-x-1/2 -translate-y-1/2">
+                  {portrait}
+                </div>
+
+                {/* Paneles — start/end y capa definidos en PANEL_LAYOUT */}
+                {PANEL_LAYOUT.map((slot) => (
+                  <div
+                    key={slot.id}
+                    className="absolute flex"
+                    style={{
+                      left: `${slot.start.x}%`,
+                      top: `${slot.start.y}%`,
+                      width: `${slot.end.x - slot.start.x}%`,
+                      minHeight: `${slot.end.y - slot.start.y}%`,
+                      zIndex: LAYER_Z[slot.layer],
+                    }}
+                  >
+                    {renderSlot(slot)}
                   </div>
-                </div>
-
-                <div className="relative z-0 order-1 sm:order-2 flex justify-center">
-                  <div className="relative">
-                    <div className="absolute -inset-6 -z-10 rounded-full bg-[radial-gradient(circle_at_50%_35%,rgba(59,130,246,0.28),transparent_70%)] blur-2xl" />
-                    <div className="relative overflow-hidden rounded-2xl border border-white/10">
-                      <img
-                        src="/company/hero-woman_1.jpg"
-                        alt="P.dev software engineer"
-                        className="w-56 sm:w-60 lg:w-[15rem] h-auto object-cover"
-                      />
-                      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0b0f16] to-transparent" />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="relative z-20 order-3 space-y-4 sm:-translate-x-4">
-                  <ServicePanel
-                    key={`r1-${offset}`}
-                    service={panels[1]}
-                    delay={120}
-                    onOpen={setActive}
-                  />
-                  <ServicePanel
-                    key={`r2-${offset}`}
-                    service={panels[2]}
-                    delay={240}
-                    onOpen={setActive}
-                  />
-                </div>
+                ))}
               </div>
             </div>
           </div>
